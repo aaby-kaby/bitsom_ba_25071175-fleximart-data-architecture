@@ -1,0 +1,8 @@
+Executing part1-database-etl/business_queries.sql...
+month_name | total_orders | monthly_revenue | cumulative_revenue
+--------------------------------------------------
+January   | 4 | 58546.00 | 58546.00
+February  | 3 | 38844.00 | 97390.00
+March     | 5 | 110193.00 | 207583.00
+April     | 3 | 79094.00 | 286677.00
+Successfully executed part1-database-etl/business_queries.sql
