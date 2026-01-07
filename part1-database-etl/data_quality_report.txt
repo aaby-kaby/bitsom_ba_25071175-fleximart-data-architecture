@@ -1,0 +1,6 @@
+Data Quality Report
+===================
+Customers: Processed 26, Duplicates Removed 1, Missing Emails Removed 5
+Products: Processed 20, Missing Prices Removed 3
+Sales: Processed 41, Duplicates Removed 1, Missing IDs Removed 5
+Loaded 15 orders successfully.
