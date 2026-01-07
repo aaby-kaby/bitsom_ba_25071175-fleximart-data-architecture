@@ -1,0 +1,85 @@
+Data Loaded Successfully.
+
+--- Operation 2: Basic Query ---
+[
+  {
+    name: 'Sony WH-1000XM5 Headphones',
+    price: 29990,
+    stock: 200
+  },
+  {
+    name: 'Dell 27-inch 4K Monitor',
+    price: 32999,
+    stock: 60
+  },
+  {
+    name: 'OnePlus Nord CE 3',
+    price: 26999,
+    stock: 180
+  }
+]
+
+--- Operation 3: Review Analysis ---
+[
+  {
+    name: 'Samsung Galaxy S21 Ultra',
+    avgRating: 4.666666666666667
+  },
+  {
+    name: 'Apple MacBook Pro 14-inch',
+    avgRating: 5
+  },
+  {
+    name: 'Sony WH-1000XM5 Headphones',
+    avgRating: 4.666666666666667
+  },
+  {
+    name: 'Dell 27-inch 4K Monitor',
+    avgRating: 4
+  },
+  {
+    name: 'OnePlus Nord CE 3',
+    avgRating: 4
+  },
+  {
+    name: 'Samsung 55-inch QLED TV',
+    avgRating: 4.5
+  },
+  {
+    name: "Levi's 511 Slim Fit Jeans",
+    avgRating: 4.666666666666667
+  },
+  {
+    name: 'Nike Air Max 270 Sneakers',
+    avgRating: 4.5
+  },
+  {
+    name: 'Adidas Originals T-Shirt',
+    avgRating: 4.333333333333333
+  },
+  {
+    name: 'Puma RS-X Sneakers',
+    avgRating: 4.5
+  },
+  {
+    name: 'Reebok Training Trackpants',
+    avgRating: 4.5
+  }
+]
+
+--- Operation 4: Update Operation ---
+Review added to ELEC001.
+
+--- Operation 5: Complex Aggregation ---
+[
+  {
+    avg_price: 70830.83333333333,
+    product_count: 6,
+    category: 'Electronics'
+  },
+  {
+    avg_price: 5215,
+    product_count: 6,
+    category: 'Fashion'
+  }
+]
