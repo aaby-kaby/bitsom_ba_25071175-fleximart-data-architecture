@@ -1,0 +1,115 @@
+-- Clean up existing data to prevent duplicates on re-run
+TRUNCATE TABLE fact_sales CASCADE;
+TRUNCATE TABLE dim_customer CASCADE;
+TRUNCATE TABLE dim_product CASCADE;
+TRUNCATE TABLE dim_date CASCADE;
+
+-- Insert Data into dim_date (Sample: Jan-Feb 2024)
+INSERT INTO dim_date (date_key, full_date, day_of_week, day_of_month, month, month_name, quarter, year, is_weekend) VALUES
+(20240101, '2024-01-01', 'Monday', 1, 1, 'January', 'Q1', 2024, FALSE),
+(20240102, '2024-01-02', 'Tuesday', 2, 1, 'January', 'Q1', 2024, FALSE),
+(20240103, '2024-01-03', 'Wednesday', 3, 1, 'January', 'Q1', 2024, FALSE),
+(20240104, '2024-01-04', 'Thursday', 4, 1, 'January', 'Q1', 2024, FALSE),
+(20240105, '2024-01-05', 'Friday', 5, 1, 'January', 'Q1', 2024, FALSE),
+(20240106, '2024-01-06', 'Saturday', 6, 1, 'January', 'Q1', 2024, TRUE),
+(20240107, '2024-01-07', 'Sunday', 7, 1, 'January', 'Q1', 2024, TRUE),
+(20240108, '2024-01-08', 'Monday', 8, 1, 'January', 'Q1', 2024, FALSE),
+(20240115, '2024-01-15', 'Monday', 15, 1, 'January', 'Q1', 2024, FALSE),
+(20240120, '2024-01-20', 'Saturday', 20, 1, 'January', 'Q1', 2024, TRUE),
+(20240125, '2024-01-25', 'Thursday', 25, 1, 'January', 'Q1', 2024, FALSE),
+(20240130, '2024-01-30', 'Tuesday', 30, 1, 'January', 'Q1', 2024, FALSE),
+(20240201, '2024-02-01', 'Thursday', 1, 2, 'February', 'Q1', 2024, FALSE),
+(20240205, '2024-02-05', 'Monday', 5, 2, 'February', 'Q1', 2024, FALSE),
+(20240210, '2024-02-10', 'Saturday', 10, 2, 'February', 'Q1', 2024, TRUE),
+(20240214, '2024-02-14', 'Wednesday', 14, 2, 'February', 'Q1', 2024, FALSE),
+(20240220, '2024-02-20', 'Tuesday', 20, 2, 'February', 'Q1', 2024, FALSE),
+(20240225, '2024-02-25', 'Sunday', 25, 2, 'February', 'Q1', 2024, TRUE),
+(20240228, '2024-02-28', 'Wednesday', 28, 2, 'February', 'Q1', 2024, FALSE),
+(20240301, '2024-03-01', 'Friday', 1, 3, 'March', 'Q1', 2024, FALSE),
+(20240305, '2024-03-05', 'Tuesday', 5, 3, 'March', 'Q1', 2024, FALSE),
+(20240310, '2024-03-10', 'Sunday', 10, 3, 'March', 'Q1', 2024, TRUE),
+(20240315, '2024-03-15', 'Friday', 15, 3, 'March', 'Q1', 2024, FALSE),
+(20240320, '2024-03-20', 'Wednesday', 20, 3, 'March', 'Q1', 2024, FALSE),
+(20240401, '2024-04-01', 'Monday', 1, 4, 'April', 'Q2', 2024, FALSE),
+(20240405, '2024-04-05', 'Friday', 5, 4, 'April', 'Q2', 2024, FALSE),
+(20240410, '2024-04-10', 'Wednesday', 10, 4, 'April', 'Q2', 2024, FALSE),
+(20240501, '2024-05-01', 'Wednesday', 1, 5, 'May', 'Q2', 2024, FALSE),
+(20240601, '2024-06-01', 'Saturday', 1, 6, 'June', 'Q2', 2024, TRUE),
+(20240701, '2024-07-01', 'Monday', 1, 7, 'July', 'Q3', 2024, FALSE);
+
+-- Insert Data into dim_product
+INSERT INTO dim_product (product_id, product_name, category, subcategory, unit_price) VALUES
+('P001', 'Laptop Pro', 'Electronics', 'Computers', 50000.00),
+('P002', 'Smartphone X', 'Electronics', 'Phones', 30000.00),
+('P003', 'Headphones', 'Electronics', 'Audio', 2000.00),
+('P004', 'Running Shoes', 'Fashion', 'Footwear', 3500.00),
+('P005', 'Jeans', 'Fashion', 'Clothing', 1500.00),
+('P006', 'T-Shirt', 'Fashion', 'Clothing', 500.00),
+('P007', 'Smart Watch', 'Electronics', 'Wearables', 5000.00),
+('P008', 'Tablet', 'Electronics', 'Computers', 15000.00),
+('P009', 'Backpack', 'Fashion', 'Accessories', 1200.00),
+('P010', 'Sunglasses', 'Fashion', 'Accessories', 800.00),
+('P011', 'Gaming Mouse', 'Electronics', 'Accessories', 1000.00),
+('P012', 'Keyboard', 'Electronics', 'Accessories', 1500.00),
+('P013', 'Monitor', 'Electronics', 'Computers', 12000.00),
+('P014', 'Sneakers', 'Fashion', 'Footwear', 2500.00),
+('P015', 'Jacket', 'Fashion', 'Clothing', 4000.00);
+
+-- Insert Data into dim_customer
+INSERT INTO dim_customer (customer_id, customer_name, city, state, customer_segment) VALUES
+('C001', 'John Doe', 'Mumbai', 'Maharashtra', 'Retail'),
+('C002', 'Jane Smith', 'Delhi', 'Delhi', 'Corporate'),
+('C003', 'Alice Brown', 'Bangalore', 'Karnataka', 'Retail'),
+('C004', 'Bob White', 'Chennai', 'Tamil Nadu', 'Retail'),
+('C005', 'Charlie Green', 'Mumbai', 'Maharashtra', 'Corporate'),
+('C006', 'David Black', 'Pune', 'Maharashtra', 'Retail'),
+('C007', 'Eva Blue', 'Hyderabad', 'Telangana', 'Retail'),
+('C008', 'Frank Red', 'Delhi', 'Delhi', 'Corporate'),
+('C009', 'Grace Yellow', 'Bangalore', 'Karnataka', 'Retail'),
+('C010', 'Henry Orange', 'Kolkata', 'West Bengal', 'Retail'),
+('C011', 'Ivy Purple', 'Mumbai', 'Maharashtra', 'Retail'),
+('C012', 'Jack Gray', 'Delhi', 'Delhi', 'Corporate');
+
+-- Insert Data into fact_sales
+-- Linking dates, products, and customers randomly but realistically
+INSERT INTO fact_sales (date_key, product_key, customer_key, quantity_sold, unit_price, discount_amount, total_amount) VALUES
+(20240101, 1, 1, 1, 50000.00, 0, 50000.00),
+(20240102, 2, 2, 2, 30000.00, 1000, 59000.00),
+(20240105, 3, 3, 5, 2000.00, 0, 10000.00),
+(20240106, 4, 4, 1, 3500.00, 0, 3500.00),
+(20240115, 1, 5, 2, 50000.00, 2000, 98000.00),
+(20240120, 5, 6, 3, 1500.00, 0, 4500.00),
+(20240125, 6, 7, 10, 500.00, 500, 4500.00),
+(20240201, 7, 8, 1, 5000.00, 0, 5000.00),
+(20240205, 8, 9, 1, 15000.00, 0, 15000.00),
+(20240210, 9, 10, 2, 1200.00, 0, 2400.00),
+(20240214, 10, 11, 1, 800.00, 0, 800.00),
+(20240220, 11, 12, 5, 1000.00, 0, 5000.00),
+(20240225, 12, 1, 2, 1500.00, 0, 3000.00),
+(20240301, 13, 2, 1, 12000.00, 0, 12000.00),
+(20240305, 14, 3, 1, 2500.00, 0, 2500.00),
+(20240310, 15, 4, 1, 4000.00, 0, 4000.00),
+(20240315, 1, 5, 1, 50000.00, 0, 50000.00),
+(20240320, 2, 6, 1, 30000.00, 0, 30000.00),
+(20240401, 3, 7, 2, 2000.00, 0, 4000.00),
+(20240405, 4, 8, 1, 3500.00, 0, 3500.00),
+(20240101, 5, 9, 4, 1500.00, 0, 6000.00),
+(20240102, 6, 10, 5, 500.00, 0, 2500.00),
+(20240105, 7, 11, 1, 5000.00, 0, 5000.00),
+(20240115, 8, 12, 1, 15000.00, 1000, 14000.00),
+(20240201, 9, 1, 2, 1200.00, 0, 2400.00),
+(20240210, 10, 2, 1, 800.00, 0, 800.00),
+(20240220, 1, 3, 1, 50000.00, 0, 50000.00),
+(20240301, 2, 4, 1, 30000.00, 0, 30000.00),
+(20240310, 3, 5, 10, 2000.00, 2000, 18000.00),
+(20240320, 4, 6, 1, 3500.00, 0, 3500.00),
+(20240108, 1, 1, 1, 50000.00, 0, 50000.00),
+(20240130, 2, 2, 1, 30000.00, 0, 30000.00),
+(20240228, 3, 3, 2, 2000.00, 0, 4000.00),
+(20240320, 4, 4, 1, 3500.00, 0, 3500.00),
+(20240410, 5, 5, 3, 1500.00, 0, 4500.00),
+(20240501, 6, 6, 5, 500.00, 0, 2500.00),
+(20240601, 7, 7, 1, 5000.00, 0, 5000.00),
+(20240701, 8, 8, 1, 15000.00, 0, 15000.00),
+(20240106, 9, 9, 2, 1200.00, 0, 2400.00),
+(20240225, 10, 10, 1, 800.00, 0, 800.00);

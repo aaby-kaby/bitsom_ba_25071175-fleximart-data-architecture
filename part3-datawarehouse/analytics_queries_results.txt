@@ -1,0 +1,7 @@
+Executing part3-datawarehouse/analytics_queries.sql...
+customer_segment | customer_count | total_revenue | avg_revenue
+--------------------------------------------------
+High Value | 4 | 444200.00 | 111050.00
+Medium Value | 4 | 128400.00 | 32100.00
+Low Value | 4 | 44000.00 | 11000.00
+Successfully executed part3-datawarehouse/analytics_queries.sql
